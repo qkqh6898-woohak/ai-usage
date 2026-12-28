@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>AI 사용량</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#e9eaec"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#f1f2f3);--sub:light-dark(#565a60,#a2a7ae);--line:light-dark(#c9ccd1,#33363b);--bar:light-dark(#111,#f1f2f3);--warn:light-dark(#c93f00,#ff7a3d);--stop:light-dark(#c4161c,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+main{max-width:720px;margin:auto;padding:20px 18px 32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:17px;font-weight:600;margin:0}
+button,.go{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+#top{margin:18px 0 6px}#top p{margin:0}
+#big{font-size:clamp(76px,25vw,128px);font-weight:500;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#who{font-size:20px;font-weight:600}
+#msg{margin:12px 0 0;padding:12px 14px;border:1px solid var(--warn);border-radius:6px}
+#msg:empty{display:none}
+section{border-top:1px solid var(--line);padding:14px 0 16px}
+h2{font-size:18px;font-weight:600;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h2 small{font-size:14px;font-weight:400;color:var(--sub)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;margin-top:10px}
+.r b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.r span{align-self:end}.r i{font-style:normal;color:var(--sub);font-size:14px;margin-left:6px}
+.t{grid-column:1/-1;height:10px;background:var(--line);border-radius:2px;margin-top:4px}
+.t div{height:100%;border-radius:2px;background:var(--bar)}
+.warn{color:var(--warn)}.stop{color:var(--stop)}.t .warn{background:var(--warn)}.t .stop{background:var(--stop)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--sub);font-size:14px}
+footer p{margin:0 0 12px}.go{color:var(--ink)}
+</style></head><body>
+<main>
+<header><h1>AI 사용량</h1><button id="again">새로 고침</button></header>
+<div id="top"><p id="big">–</p><p id="who">값을 불러오는 중</p><p id="when"></p></div>
+<p id="msg" role="status"></p>
+<div id="list"></div>
+<footer><p id="api"></p><p>80%부터 주황, 90%부터 빨강.</p><a class="go" href="https://gemini.google.com/usage">Gemini 웹·앱 사용량 열기</a></footer>
+</main>
+<script>
+{
+const GIST='2fd2d078aeb23fe243f86dff1d002d57',USER='qkqh6898-woohak',$=i=>document.getElementById(i);
+let data=null,busy=false;
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const tone=p=>p>=90?'stop':p>=80?'warn':'';
+const past=w=>w.reset&&w.reset*1000<Date.now();
+const left=s=>{const m=Math.max(0,Math.round((s*1000-Date.now())/60000)),d=m/1440|0,h=(m%1440)/60|0;return d?`${d}일 ${h}시간`:h?`${h}시간 ${m%60}분`:`${m}분`};
+const at=s=>{const d=new Date(s*1000),t=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;return d.toDateString()===new Date().toDateString()?t:`${d.getMonth()+1}/${d.getDate()} ${t}`};
+function draw(){
+  if(!data)return;
+  const all=data.items.flatMap(i=>i.windows.filter(w=>!past(w)).map(w=>({...w,ai:i.name}))).sort((a,b)=>b.pct-a.pct),m=all[0];
+  if(m){$('big').textContent=m.pct+'%';$('big').className=tone(m.pct);$('who').textContent=`${m.ai} ${m.name}`;$('when').textContent=m.reset?`${left(m.reset)} 뒤 초기화 (${at(m.reset)})`:''}
+  $('list').replaceChildren(...data.items.map(i=>{
+    const s=el('section'),h=el('h2','',i.name);s.append(h);
+    if(!i.at)h.append(el('small','','아직 못 읽음'));
+    else if(data.at-i.at>1500)h.append(el('small','warn',`${at(i.at)} 값`));
+    else if(i.note)h.append(el('small','',i.note));
+    for(const w of i.windows){
+      const r=el('div','r'),n=el('span','',w.name),o=past(w);
+      n.append(el('i','',o?'초기화 지남, 새 값 대기':w.reset?`${left(w.reset)} 뒤 (${at(w.reset)})`:''));
+      const t=el('div','t'),b=el('div',o?'':tone(w.pct));b.style.width=(o?0:Math.min(100,w.pct))+'%';t.append(b);
+      r.append(n,el('b',o?'':tone(w.pct),o?'–':w.pct+'%'),t);s.append(r)}
+    return s}));
+  $('api').textContent=`Claude API 이번 달 $${Number(data.api).toFixed(2)} · PC가 ${at(data.at)}에 읽음`;
+  const old=Math.round((Date.now()/1000-data.at)/60);
+  $('msg').textContent=old>25?`${old>=120?Math.round(old/60)+'시간':old+'분'} 전 값이에요. PC가 꺼졌거나 잠자는지 봐 주세요.`:'';
+}
+async function get(){
+  try{const r=await fetch(`https://gist.githubusercontent.com/${USER}/${GIST}/raw/usage.json?t=${Date.now()}`,{cache:'no-store'});if(r.ok)return await r.json()}catch{}
+  const r=await fetch('https://api.github.com/gists/'+GIST,{cache:'no-store'});if(!r.ok)throw 0;
+  return JSON.parse((await r.json()).files['usage.json'].content);
+}
+async function load(){
+  if(busy)return;busy=true;$('again').disabled=true;
+  try{data=await get();draw()}
+  catch{$('msg').textContent='지금은 값을 불러오지 못했어요. 인터넷을 확인하고 새로 고침을 눌러 주세요.';if(!data)$('who').textContent='값 없음'}
+  busy=false;$('again').disabled=false;
+}
+$('again').addEventListener('click',load);
+let last=Date.now();
+const again=()=>{if(!document.hidden&&Date.now()-last>120000){last=Date.now();load()}};
+document.addEventListener('visibilitychange',again);
+setInterval(()=>{if(!busy&&data)draw();again()},30000);
+load();
+}
+</script></body></html>
