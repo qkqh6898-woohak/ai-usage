@@ -29,6 +29,7 @@ h2 small{font-size:14px;font-weight:400;color:var(--sub)}
 .t{grid-column:1/-1;height:10px;background:var(--line);border-radius:2px;margin-top:4px}
 .t div{height:100%;border-radius:2px;background:var(--bar)}
 .warn{color:var(--warn)}.stop{color:var(--stop)}.t .warn{background:var(--warn)}.t .stop{background:var(--stop)}
+#suse{margin:4px 0 0;font-size:14px;color:var(--sub)}
 #small{border-top:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--sub)}#small:empty{display:none}#small p{margin:0;padding:3px 0;display:flex;gap:10px;justify-content:space-between}#small b{color:var(--ink);font-weight:600;flex:none}#small span{text-align:right}
 footer{border-top:1px solid var(--line);padding-top:16px;color:var(--sub);font-size:14px}
 footer p{margin:0 0 12px}.go{color:var(--ink)}
@@ -37,7 +38,7 @@ footer p{margin:0 0 12px}.go{color:var(--ink)}
 <header><h1>AI 사용량</h1><button id="again">새로 고침</button></header>
 <div id="top"><p id="big">–</p><p id="who">값을 불러오는 중</p><p id="when"></p></div>
 <p id="msg" role="status"></p>
-<div id="list"></div><div id="small"></div>
+<div id="list"></div><section id="studio" hidden><h2>Google AI Studio API<small id="sold"></small></h2><div class="r"><span>이번 달 과금<i id="tier"></i></span><b id="cost"></b></div><p id="suse"></p></section><div id="small"></div>
 <footer><p id="api"></p><p>80%부터 주황, 90%부터 빨강.</p><a class="go" href="https://gemini.google.com/usage">Gemini 웹·앱 사용량 열기</a></footer>
 </main>
 <script>
@@ -64,6 +65,9 @@ function draw(){
       const t=el('div','t'),b=el('div',o?'':tone(w.pct));b.style.width=(o?0:Math.min(100,w.pct))+'%';t.append(b);
       r.append(n,el('b',o?'':tone(w.pct),o?'–':w.pct+'%'),t);s.append(r)}
     return s}));
+  const g=data.studio,k=n=>n>=1e4?Math.round(n/1e4).toLocaleString()+'만':n.toLocaleString();$('studio').hidden=!g;
+  if(g){const o=data.at-g.at>9000;$('cost').textContent=g.cost;$('tier').textContent=g.tier;$('sold').textContent=o?`${at(g.at)} 값`:'구독 한도와 별개';$('sold').className=o?'warn':'';
+    $('suse').textContent=`최근 28일 요청 ${g.req.toLocaleString()}회, 토큰 입력 ${k(g.tin)} · 출력 ${k(g.tout)}`}
   $('small').replaceChildren(...(data.small||[]).map(x=>{
     const p=el('p'),o=x.until&&x.until*1000<Date.now(),v=x.pct!=null&&!o;
     p.append(el('b',v?tone(x.pct):'',v?`${x.name} ${x.pct}%`:x.name),el('span','',x.note||(o?'초기화 지남, 다시 읽어야 함':`${x.kind}, ${x.reset} 초기화 (${at(x.at)} 값)`)));return p}));
