@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>AI 사용량</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#e9eaec"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#e9eaec"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon2.png"><link rel="apple-touch-icon" href="icon2.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
@@ -64,6 +64,7 @@ function draw(){
       n.append(el('i','',o?'초기화 지남, 새 값 대기':w.reset?`${left(w.reset)} 뒤 (${at(w.reset)})`:''));
       const t=el('div','t'),b=el('div',o?'':tone(w.pct));b.style.width=(o?0:Math.min(100,w.pct))+'%';t.append(b);
       r.append(n,el('b',o?'':tone(w.pct),o?'–':w.pct+'%'),t);s.append(r)}
+    if(i.id==='claude'&&data.api!=null){const r=el('div','r'),n=el('span','','API 비용');n.append(el('i','','이번 달, PC 실행기 기준'));r.append(n,el('b','','$'+Number(data.api).toFixed(2)));s.append(r)}
     return s}));
   const g=data.studio,k=n=>n>=1e4?Math.round(n/1e4).toLocaleString()+'만':n.toLocaleString();$('studio').hidden=!g;
   if(g){const o=data.at-g.at>9000;$('cost').textContent=g.cost;$('tier').textContent=g.tier;$('sold').textContent=o?`${at(g.at)} 값`:'구독 한도와 별개';$('sold').className=o?'warn':'';
@@ -71,7 +72,7 @@ function draw(){
   $('small').replaceChildren(...(data.small||[]).map(x=>{
     const p=el('p'),o=x.until&&x.until*1000<Date.now(),v=x.pct!=null&&!o;
     p.append(el('b',v?tone(x.pct):'',v?`${x.name} ${x.pct}%`:x.name),el('span','',x.note||(o?'초기화 지남, 다시 읽어야 함':`${x.kind}, ${x.reset} 초기화 (${at(x.at)} 값)`)));return p}));
-  $('api').textContent=`Claude API 이번 달 $${Number(data.api).toFixed(2)} · PC가 ${at(data.at)}에 읽음`;
+  $('api').textContent=`PC가 ${at(data.at)}에 읽음`;
   const old=Math.round((Date.now()/1000-data.at)/60);
   $('msg').textContent=old>25?`${old>=120?Math.round(old/60)+'시간':old+'분'} 전 값이에요. PC가 꺼졌거나 잠자는지 봐 주세요.`:'';
 }
