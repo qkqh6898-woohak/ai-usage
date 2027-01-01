@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b7260">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gist.githubusercontent.com https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AlphaDesk · 모의매매 진행판</title>
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><a class="brand" href="#home"><img alt="" src="icon.png" width="32" height="32">AlphaDesk <span>모의</span></a>
+<button id="refresh" aria-label="새로 고침"><svg viewBox="0 0 24 24"><path d="M20 10A8.1 8.1 0 1 0 19.6 16M20 4v6h-6"/></svg></button></header>
+<nav><a href="#home" id="home-link">진행 상황</a><a href="#guide" id="guide-link">초보자 튜토리얼</a></nav>
+<div id="home">
+<div id="sync" role="status">최근 기록 확인 중…</div>
+<p id="alert" role="alert" hidden></p>
+<section class="hero">
+<div class="row"><h1>전략 훈련</h1><strong id="stage" class="tag">확인 중</strong></div>
+<div class="row baseline"><div class="big"><span id="percent">—</span><em>%</em></div><div class="right"><b id="total">—</b><small> / 4,500개</small></div></div>
+<div id="bar" aria-hidden="true"></div>
+<div class="row detail"><span id="round">— / 75회차</span><span id="stamp">훈련 기록 대기</span></div>
+<div class="metrics"><div>대상 종목<b>10개</b></div><div>종목당 시험<b id="each">—</b></div><div>채택 전략<b id="picked">—</b></div></div>
+</section>
+<a href="#guide" class="invite"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>처음이라면? 1분 사용법 보기<span>›</span></a>
+<section><div class="row"><h2>실행 일정</h2><small>한국시간</small></div>
+<ol class="schedule">
+<li id="s0"><div class="row"><b id="next-label">다음 훈련</b><time id="next">—</time></div><p id="next-info">매시 15분 · 종목별 전략 비교</p></li>
+<li id="s1"><div class="row"><b>최종 검토</b><time id="review">—</time></div><p id="review-info">검증 기준 통과 후 AI 3개 중 2개 이상 찬성</p></li>
+<li id="s2"><div class="row"><b>모의매매 시작</b><time id="start">—</time></div><p id="countdown">첫 미국 정규장 개장 시간</p></li>
+</ol>
+</section>
+<section><div class="row"><h2>AI 검토</h2><small id="vote-info">기록 확인 중</small></div>
+<div class="entry"><b>Codex</b><span id="v0">—</span></div>
+<div class="entry"><b>Claude Fable 5</b><span id="v1">—</span></div>
+<div class="entry"><b>Gemini Nano</b><span id="v2">—</span></div>
+<p class="note">같은 종목의 같은 전략에 대한 찬성만 합산합니다.</p></section>
+<section><div class="row"><h2>모의매매</h2><strong class="tag" id="market">확인 중</strong></div>
+<div class="entry"><b>시세 확인</b><span id="fresh">—</span></div>
+<div class="entry"><b>마지막 관찰</b><span id="seen">—</span></div>
+<p id="notice" class="note">모의매매에는 실제 자금이 쓰이지 않습니다.</p></section>
+<footer>PC가 5분마다 공개용 요약을 보냅니다.<br>계좌·종목별 전략·손익은 공개하지 않습니다.</footer>
+</div>
+<div id="guide" hidden>
+<div class="intro"><h1>처음 보는 AlphaDesk</h1><p>화면을 읽는 법부터 모의매매까지, 네 단계로 알아보세요.</p></div>
+<section class="lesson">
+<div class="row"><strong id="step" class="tag">1 / 4</strong><a href="#home">진행판으로 돌아가기</a></div>
+<article>
+<h2>진행률부터 읽어 보세요</h2>
+<p>AlphaDesk는 과거 주가로 여러 매매 규칙을 시험합니다. 10개 종목에 각각 450개씩, 총 4,500개 조합을 비교해요.</p>
+<div class="example"><small>현재 훈련 기록</small><b id="lesson-number">기록 확인 중</b><span id="lesson-text">한 회차에 60개씩 시험합니다.</span></div>
+<p><b>진행률은 시험을 마친 비율</b>입니다. 진행률이 100%여도 수익이나 전략 채택을 보장하지 않아요.</p>
+</article>
+<article hidden>
+<h2>어떤 주식을 연구하나요?</h2>
+<p>13F는 미국 증권거래위원회에 기관이 제출하는 분기별 보유 내역입니다. 발표까지 시차가 있어 현재 보유 여부와는 차이가 날 수 있어요.</p>
+<div class="example"><small>이번 연구의 범위</small><b>10개 기관 → 10개 기업</b><span>2026년 3분기 신고액 상위 10개 기관이 함께 보유한 주식 중 평균 비중이 높은 기업을 골랐어요.</span></div>
+<p>종목마다 추세를 따르거나, 이전 고점을 돌파할 때 진입하거나, 하락 후 반등을 노리는 방법을 비교합니다.</p>
+</article>
+<article hidden>
+<h2>AI가 찬성하면 바로 사나요?</h2>
+<p>먼저 프로그램이 단순 보유보다 나았는지, 거래 비용을 두 배로 늘려도 수익이 남는지, 거래 횟수와 손실 폭이 기준에 맞는지 확인합니다.</p>
+<div class="example"><small>가상 예시 · 아래 숫자를 눌러 보세요</small>
+<fieldset><legend>같은 전략에 찬성한 AI 수</legend><div id="vote-demo"><button>0</button><button aria-pressed="true">1</button><button>2</button><button>3</button></div></fieldset>
+<label><input type="checkbox" id="passed-demo" checked> 프로그램 검증 통과</label><b id="demo-result" aria-live="polite">보류 · 찬성 1개</b></div>
+<p>AI 3개 중 2개 이상이 찬성해야 모의 후보가 됩니다. 이 예시는 실제 표결이나 설정에 영향을 주지 않습니다.</p>
+</article>
+<article hidden>
+<h2>시작했는데 거래가 없어요</h2>
+<p>모의매매는 실제 돈 대신 가상 자금으로 거래 결과를 기록합니다. 장이 열려도 조건이 맞는 날에만 매매해요.</p>
+<div class="example"><small>상태 표시 읽는 법</small>
+<p><b>관찰 중</b> 시세를 확인하는 단계예요. 채택 전략이 없거나 신호가 없으면 기다립니다.</p>
+<p><b>진입 중단</b> 모의 자산이 최고점보다 5% 이상 줄어 신규 매수를 막은 상태예요.</p>
+<p><b>갱신 지연</b> PC에서 새 기록을 받지 못했어요. 마지막 갱신 시각을 확인하세요.</p></div>
+<p>이 페이지에서는 주문할 수 없습니다. 훈련이나 모의매매 결과는 실제 수익을 보장하지 않아요.</p>
+</article>
+<div class="controls"><button id="back">이전</button><button id="forward">다음 단계 →</button></div>
+</section>
+<section class="faq"><h2>자주 묻는 질문</h2>
+<details><summary>갤럭시 홈 화면에 추가하려면?</summary><p>Chrome에서 이 페이지의 진행 상황 탭을 열고 오른쪽 위 ⋮ 메뉴에서 ‘홈 화면에 추가’를 선택하세요. 기기에 따라 ‘설치’ 또는 ‘바로가기 만들기’가 표시됩니다.</p></details>
+<details><summary>진행률이 한동안 그대로예요</summary><p>훈련은 매시간 15분에 한 회차씩 진행합니다. 웹 갱신과 훈련 기록 시각은 다릅니다. PC가 꺼져 있거나 인터넷 연결이 끊기면 마지막 기록만 보입니다. 오른쪽 위 새로 고침으로 다시 확인하세요.</p></details>
+<details><summary>직접 켜 놓아야 하나요?</summary><p>휴대폰 화면은 닫아도 됩니다. 훈련과 공개 요약 갱신은 PC에서 진행되므로 PC 전원과 Windows 로그인, 인터넷 연결은 유지해야 해요.</p></details>
+<details><summary>누가 이 화면을 볼 수 있나요?</summary><p>로그인 없이 누구나 볼 수 있습니다. 이 페이지에는 공개용 집계와 일정만 표시합니다. 계좌번호나 API 키를 입력할 필요가 없어요.</p></details>
+</section>
+</div>
+</main>
+</body></html>
