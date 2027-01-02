@@ -23,8 +23,27 @@ function check(d){
   return d;
 }
 let data=null,failed=false,busy=false;
+function showCoin(c,old){
+  const phases={
+    observe:["시세 관찰","검증을 통과한 전략이 없어 AI 검토와 모의 진입을 보류했어요."],
+    votes:["승인 부족","같은 전략에 대한 AI 찬성이 2표 미만이에요."],
+    active:["모의 가동","채택된 전략의 신호와 호가, 위험 한도를 확인해요."],
+    halt:["진입 중단","일시 정지 또는 손실 한도로 신규 진입이 중단됐어요."],
+    missing:["데이터 확인","시세 또는 검증 기록을 확인할 때까지 진입하지 않아요."],
+    expired:["재검증 필요","전략 검증 기한이 지나 신규 진입을 멈췄어요."]
+  };
+  const ready=c&&Object.hasOwn(phases,c.phase)&&Number.isFinite(Date.parse(c.at))&&
+    ["tested","passed","accepted","positions","fills"].every(k=>Number.isSafeInteger(c[k])&&c[k]>=0);
+  const status=!ready?["기록 대기","최근 코인 기록을 확인할 수 없어요."]:
+    old||minutes(c.at)>9?["이전 기록","시세 갱신이 지연됐어요. 마지막 기록을 표시해요."]:phases[c.phase];
+  set("coin-phase",status[0]);set("coin-note",status[1]);
+  set("coin-time",ready?when(c.at)+" 기준":"수신 대기");
+  for(const k of ["tested","passed","accepted"])set("coin-"+k,ready?fmt(c[k])+"개":"—");
+  set("coin-fills",ready?"보유 "+c.positions+"종 · 누적 체결 "+fmt(c.fills)+"건":"—");
+}
 function draw(){
   const d=data;
+  showCoin(d?.coin,failed||!d||minutes(d.updated)>16);
   if(!d){
     set("sync","아직 기록을 받지 못했습니다");
     set("alert","인터넷 연결을 확인한 뒤 오른쪽 위 새로 고침을 눌러 주세요.");

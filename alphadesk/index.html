@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -22,26 +22,36 @@
 <div id="sync" role="status">최근 기록 확인 중…</div>
 <p id="alert" role="alert" hidden></p>
 <section class="hero">
-<div class="row"><h1>전략 훈련</h1><strong id="stage" class="tag">확인 중</strong></div>
+<div class="row"><h1>미국주식 전략 훈련</h1><strong id="stage" class="tag">확인 중</strong></div>
 <div class="row baseline"><div class="big"><span id="percent">—</span><em>%</em></div><div class="right"><b id="total">—</b><small> / 4,500개</small></div></div>
 <div id="bar" aria-hidden="true"></div>
 <div class="row detail"><span id="round">— / 75회차</span><span id="stamp">훈련 기록 대기</span></div>
 <div class="metrics"><div>대상 종목<b>10개</b></div><div>종목당 시험<b id="each">—</b></div><div>채택 전략<b id="picked">—</b></div></div>
 </section>
 <a href="#guide" class="invite"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>처음이라면? 1분 사용법 보기<span>›</span></a>
-<section><div class="row"><h2>실행 일정</h2><small>한국시간</small></div>
+<section id="coin">
+<div class="row"><h2>업비트 · 원화 현물</h2><strong class="tag" id="coin-phase">확인 중</strong></div>
+<div class="entry"><b>공개 시세 3종</b><span id="coin-time">수신 대기</span></div>
+<div class="metrics"><div>전략 시험<b id="coin-tested">—</b></div><div>검증 통과<b id="coin-passed">—</b></div><div>AI 채택<b id="coin-accepted">—</b></div></div>
+<div class="entry"><b>모의매매</b><span id="coin-fills">—</span></div>
+<p id="coin-note" class="note" role="status">기록을 확인하고 있어요.</p>
+<details><summary>왜 매매하지 않나요?</summary>
+<p>매주 토요일 종목별 18개 조합을 비교해요. 앞 30일로 고른 후보를 뒤 20일로 검증해요. 수익, 거래 수, 낙폭, 비용 두 배 시험을 통과해야 AI 검토를 시작해요.</p>
+<p>AI 3개 중 2개 이상이 찬성해도 마감된 15분봉과 호가가 조건을 만족할 때만 모의 진입해요. 수수료 0.05%와 예상 체결 비용 0.03%를 매수·매도 때마다 반영해요.</p></details>
+<p class="note">1분마다 관찰 · 모의 전용 · 실주문 잠금</p></section>
+<section><div class="row"><h2>미국주식 일정</h2><small>한국시간</small></div>
 <ol class="schedule">
 <li id="s0"><div class="row"><b id="next-label">다음 훈련</b><time id="next">—</time></div><p id="next-info">매시 15분 · 종목별 전략 비교</p></li>
 <li id="s1"><div class="row"><b>최종 검토</b><time id="review">—</time></div><p id="review-info">검증 기준 통과 후 AI 3개 중 2개 이상 찬성</p></li>
 <li id="s2"><div class="row"><b>모의매매 시작</b><time id="start">—</time></div><p id="countdown">첫 미국 정규장 개장 시간</p></li>
 </ol>
 </section>
-<section><div class="row"><h2>AI 검토</h2><small id="vote-info">기록 확인 중</small></div>
+<section><div class="row"><h2>미국주식 AI 검토</h2><small id="vote-info">기록 확인 중</small></div>
 <div class="entry"><b>Codex</b><span id="v0">—</span></div>
 <div class="entry"><b>Claude Fable 5</b><span id="v1">—</span></div>
 <div class="entry"><b>Gemini Nano</b><span id="v2">—</span></div>
 <p class="note">같은 종목의 같은 전략에 대한 찬성만 합산합니다.</p></section>
-<section><div class="row"><h2>모의매매</h2><strong class="tag" id="market">확인 중</strong></div>
+<section><div class="row"><h2>미국주식 모의매매</h2><strong class="tag" id="market">확인 중</strong></div>
 <div class="entry"><b>시세 확인</b><span id="fresh">—</span></div>
 <div class="entry"><b>마지막 관찰</b><span id="seen">—</span></div>
 <p id="notice" class="note">모의매매에는 실제 자금이 쓰이지 않습니다.</p></section>
@@ -62,6 +72,7 @@
 <p>13F는 미국 증권거래위원회에 기관이 제출하는 분기별 보유 내역입니다. 발표까지 시차가 있어 현재 보유 여부와는 차이가 날 수 있어요.</p>
 <div class="example"><small>이번 연구의 범위</small><b>10개 기관 → 10개 기업</b><span>2026년 3분기 신고액 상위 10개 기관이 함께 보유한 주식 중 평균 비중이 높은 기업을 골랐어요.</span></div>
 <p>종목마다 추세를 따르거나, 이전 고점을 돌파할 때 진입하거나, 하락 후 반등을 노리는 방법을 비교합니다.</p>
+<p>업비트는 별도로 24시간 관찰해요. ‘시세 관찰’은 시세를 읽고 있지만 검증을 통과한 전략이 없어 매수를 쉬는 상태예요. 위의 미국주식 훈련 비율에는 포함되지 않아요.</p>
 </article>
 <article hidden>
 <h2>AI가 찬성하면 바로 사나요?</h2>
